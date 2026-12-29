@@ -74,15 +74,17 @@ The three classes form visible clusters in a UMAP projection of the 10 component
 
 *Test soybean patches (orange) shifted along PC1, over a UMAP projection of the training set. SD: standard deviations of PC1 in the training set. Percentages: class assigned by the classifier, which corrects for class imbalance. Results from one training seed; the patches are the 100 closest to the center of the soybean class.*
 
-## Code
+## Status and reproducibility
 
-This repository contains the core of the method:
+This repository is a work-in-progress preview, not a finished thesis or a full reproduction package. All reported results come from my experiments on SAOCOM L-band scenes; the raw images, the trained weights and the latent vectors are not included.
+
+The scripts in `code/` implement the core architecture and analysis methods:
 
 - [`code/autoencoder.py`](code/autoencoder.py): the complex-valued residual autoencoder.
 - [`code/linear_probe.py`](code/linear_probe.py): PCA of the latent space and linear probe.
 - [`code/cca.py`](code/cca.py): CCA between the latent spaces of two models, with its control.
 
-Each file runs on its own with random or synthetic data:
+They run on their own with random or synthetic data to demonstrate each method. They do not reproduce the numbers shown above.
 
 ```bash
 pip install torch==2.13.0 torchcvnn==0.10.0 scikit-learn==1.7.2 numpy==2.2.6
@@ -90,8 +92,6 @@ python code/autoencoder.py
 python code/linear_probe.py
 python code/cca.py
 ```
-
-This is an ongoing project and the results are not final. For this reason, the SAOCOM images, the latent vectors and the trained weights are not included, and the figures above cannot be reproduced from this repository alone.
 
 ## Reference
 
