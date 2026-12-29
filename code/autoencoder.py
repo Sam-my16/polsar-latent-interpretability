@@ -1,5 +1,7 @@
 """Complex-valued residual autoencoder for PolSAR patches.
 
+Based on the architecture of Gabot et al. (2024), https://doi.org/10.1109/RADAR58436.2024.10993988
+
 Input: the six unique elements of the coherency matrix (T11, T22, T33, T12, T13, T23) as complex
 channels, in 64 x 64 patches. Latent: a vector of 1024 complex numbers.
 

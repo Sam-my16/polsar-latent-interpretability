@@ -1,10 +1,10 @@
 # Interpreting the latent space of a complex-valued autoencoder for PolSAR images
 
-*This is an ongoing project, part of my thesis. The results are preliminary.*
+*This is an ongoing project, part of my thesis, developed in the [Remote Sensing Group](https://tele.iafe.uba.ar/terrestre/) at the Institute of Astronomy and Space Physics (IAFE), Argentina. The results are preliminary.*
 
-PolSAR images are widely used in remote sensing, for example to estimate soil moisture, detect oil spills and map fires in inaccessible areas. However, a single image can take up to 3 GB, and its complex-valued, multichannel data are hard to analyze directly. In our remote sensing group, we wanted to see whether an autoencoder could learn a compact representation that preserves the physical information in the data.
+PolSAR images are widely used in remote sensing, for example to estimate soil moisture, detect oil spills and map fires in inaccessible areas. However, a single image can take up to 3 GB, and its complex-valued, multichannel data are hard to analyze directly. In our group, we wanted to see whether an autoencoder could learn a compact representation that preserves the physical information in the data.
 
-PolSAR images need both amplitude and phase, since together they describe the scattering mechanisms of the scene. Using [torchcvnn](https://github.com/torchcvnn/torchcvnn), a PyTorch library for complex-valued neural networks (Fix et al., 2025), I developed the following architecture, a ResNet-style autoencoder. It supports complex-valued inputs, weights and activations, so the phase information is kept throughout the network.
+PolSAR images need both amplitude and phase, since together they describe the scattering mechanisms of the scene. Using [torchcvnn](https://github.com/torchcvnn/torchcvnn), a PyTorch library for complex-valued neural networks (Fix et al., 2025), I implemented a ResNet-style autoencoder based on the architecture of Gabot et al. (2024). It supports complex-valued inputs, weights and activations, so the phase information is kept throughout the network.
 
 ![Architecture of the complex-valued residual autoencoder](figures/architecture.png)
 
@@ -93,6 +93,8 @@ python code/linear_probe.py
 python code/cca.py
 ```
 
-## Reference
+## References
 
 Fix, J., Gabot, Q., Nguyen, X. H., Frontera-Pons, J., Ren, C., & Ovarlez, J.-P. (2025). *torchcvnn: A PyTorch-based library to easily experiment with state-of-the-art Complex-Valued Neural Networks*. IJCNN 2025. [doi:10.1109/IJCNN64981.2025.11229081](https://doi.org/10.1109/IJCNN64981.2025.11229081)
+
+Gabot, Q., Fix, J., Frontera-Pons, J., Ren, C., & Ovarlez, J.-P. (2024). *Preserving polarimetric properties in PolSAR image reconstruction through Complex-Valued Auto-Encoders*. 2024 International Radar Conference (RADAR). [doi:10.1109/RADAR58436.2024.10993988](https://doi.org/10.1109/RADAR58436.2024.10993988)
