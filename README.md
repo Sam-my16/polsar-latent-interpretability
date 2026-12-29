@@ -54,9 +54,11 @@ All three models learn a similar latent space when retrained with a different se
 
 ### Which components matter for classification?
 
-I measured the mutual information between each principal component of the Wishart model and known physical variables that can be extracted from the images. Some components, such as PC6, PC8 and PC10, share almost no information with any of them.
+Can the land cover of each patch be classified using only the first 10 principal components of the latent space? With those of the Wishart model, a k-nearest neighbors classifier that labels each patch as soybean, maize or non-agricultural reaches a test macro F1 of 0.84.
 
-I then removed the components one by one, starting with the least informative, and classified each patch as soybean, maize or non-agricultural with a k-nearest neighbors classifier. The macro F1 barely changes: 0.84 with 10 components, 0.82 with 7 and 0.81 with only 4.
+To see which components matter, I measured the mutual information between each of them and known physical variables that can be extracted from the images. Some components, such as PC6, PC8 and PC10, share almost no information with any of them.
+
+I then removed the components one by one, starting with the least informative, and repeated the classification. The macro F1 barely changes: 0.82 with 7 components and 0.81 with only 4.
 
 ![Mutual information between components and physical variables, and macro F1 as components are removed](figures/mutual_information_and_f1.png)
 
