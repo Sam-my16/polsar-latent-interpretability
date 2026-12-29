@@ -20,7 +20,7 @@ To explore this question in my model, I tested three things: whether the model k
 
 ## Reconstruction
 
-All training images were acquired over agricultural areas of Argentina by SAOCOM, the country's L-band SAR satellite mission, operated by its space agency (CONAE).
+All training images were acquired over agricultural areas of Argentina by SAOCOM, the country's L-band SAR satellite mission, operated by its space agency (CONAE). They contain mainly three classes: soybean, maize and non-agricultural land.
 
 To compare the models, I used three physical variables related to the scattering mechanisms present in the images: entropy (H), alpha angle (α) and anisotropy (A).
 
