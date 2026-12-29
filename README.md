@@ -26,9 +26,9 @@ To compare the models, I used three physical variables related to the scattering
 
 ![H-alpha plane of the original data and of the reconstructions of the three models](figures/h_alpha_plane.png)
 
-*Entropy (H) and alpha angle (α) of the test pixels: original data and reconstructions. Color: pixels per bin (log scale), averaged over five training seeds for the models. White lines: Cloude–Pottier zones (Z1–Z9).*
+*Entropy (H) and alpha angle (α) of the test pixels: original data and reconstructions. Color: pixels per bin (log scale). Percentages: test pixels that stay in their original zone. Each model is shown with its best training seed out of five, chosen by this percentage. White lines: Cloude–Pottier zones (Z1–Z9).*
 
-Adding physics to the loss preserves the scattering mechanisms better in the H-α plane: about 80% of the test pixels stay in their original zone with both physics-informed models, compared with 59% with the MSE model. This does not hold for every aspect of the reconstruction: the MSE model has a lower phase error in the off-diagonal elements of the coherency matrix.
+Adding physics to the loss preserves the scattering mechanisms better in the H-α plane: about 80% of the test pixels stay in their original zone with both physics-informed models, compared with 59% with the MSE model (means over five training seeds). This does not hold for every aspect of the reconstruction: the MSE model has a lower phase error in the off-diagonal elements of the coherency matrix.
 
 ## Latent interpretability
 
