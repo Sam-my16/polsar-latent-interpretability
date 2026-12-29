@@ -66,13 +66,13 @@ I then removed the components one by one, starting with the least informative, a
 
 The first four components are enough to classify crops almost as well as all ten, and they are the same four in all five training seeds. The components that share little information with the known physical variables can be removed with almost no loss.
 
-### Moving along the latent space
+### Moving along the latent space: a preliminary result
 
-The three classes form visible clusters in a UMAP projection of the 10 components. Since PC1 is mainly related to the span, I shifted 100 soybean patches along it, keeping the other components fixed. Towards negative values, most of them end up classified as non-agricultural: 87% at −2 SD, compared with 15% for random shifts of the same number of standard deviations and 50% for random shifts of the same length.
+The three classes form visible clusters in a UMAP projection of the 10 components. As a preliminary test, I shifted 100 soybean patches along PC1, which is mainly related to the span. At −2 SD, 87% of them are classified as non-agricultural, but random shifts of the same length already give 50%. Random shifts, other training seeds and shifts towards positive values, where the classifier and the map disagree, are work in progress.
 
 ![Soybean patches shifted along the first principal component, over a UMAP projection](figures/umap_pc1_shift.png)
 
-*Test soybean patches (orange) shifted along PC1, over a UMAP projection of the training set. SD: standard deviations of PC1 in the training set. Percentages: class assigned by the classifier, which corrects for class imbalance. Shifts towards positive values give no clear result: the classifier and the map disagree. Results from one training seed; the patches are the 100 closest to the center of the soybean class.*
+*Test soybean patches (orange) shifted along PC1, over a UMAP projection of the training set. SD: standard deviations of PC1 in the training set. Percentages: class assigned by the classifier, which corrects for class imbalance. Results from one training seed; the patches are the 100 closest to the center of the soybean class.*
 
 ## Code
 
