@@ -2,7 +2,7 @@
 
 *This is an ongoing project, part of my thesis. The results are preliminary.*
 
-PolSAR images are widely used in remote sensing, for example to estimate soil moisture, detect oil spills and map fires in inaccessible areas. However, a single image can take up to 3 GB, so users can usually access them only on demand. In our remote sensing group, we wanted to see whether an autoencoder could reduce the size of the data while preserving the information it contains.
+PolSAR images are widely used in remote sensing, for example to estimate soil moisture, detect oil spills and map fires in inaccessible areas. However, a single image can take up to 3 GB, and its complex-valued, multichannel data are hard to analyze directly. In our remote sensing group, we wanted to see whether an autoencoder could learn a compact representation that preserves the physical information in the data.
 
 PolSAR images need both amplitude and phase, since together they describe the scattering mechanisms of the scene. Using [torchcvnn](https://github.com/torchcvnn/torchcvnn), a PyTorch library for complex-valued neural networks (Fix et al., 2025), I developed the following architecture, a ResNet-style autoencoder. It supports complex-valued inputs, weights and activations, so the phase information is kept throughout the network.
 
